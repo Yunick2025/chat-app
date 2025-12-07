@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://cdn.socket.io;"
+    />
+    <title>Chat Sécurisé</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Page de connexion -->
+    <div id="authContainer" class="auth-container">
+      <div class="auth-box">
+        <h2>Chat Sécurisé</h2>
+
+        <!-- Formulaire de connexion -->
+        <form id="loginForm" class="auth-form">
+          <h3>Connexion</h3>
+          <input type="email" id="loginEmail" placeholder="Email" required />
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Mot de passe"
+            required
+          />
+          <button type="submit">Se connecter</button>
+          <p>Pas de compte? <a href="#" id="showRegister">S'inscrire</a></p>
+        </form>
+
+        <!-- Formulaire d'inscription -->
+        <form id="registerForm" class="auth-form hidden">
+          <h3>Inscription</h3>
+          <input
+            type="text"
+            id="registerUsername"
+            placeholder="Nom d'utilisateur"
+            required
+          />
+          <input type="email" id="registerEmail" placeholder="Email" required />
+          <input
+            type="password"
+            id="registerPassword"
+            placeholder="Mot de passe (min 8 caractères)"
+            required
+          />
+          <button type="submit">S'inscrire</button>
+          <p>Déjà un compte? <a href="#" id="showLogin">Se connecter</a></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Interface de chat -->
+    <div id="chatContainer" class="chat-container hidden">
+      <div class="sidebar">
+        <div class="user-info">
+          <div id="currentUser"></div>
+          <button id="logoutBtn" class="logout-btn">Déconnexion</button>
+        </div>
+        <div class="online-users">
+          <h3>Utilisateurs en ligne</h3>
+          <ul id="usersList"></ul>
+        </div>
+      </div>
+
+      <div class="chat-main">
+        <div class="chat-header">
+          <h2>Chat Général</h2>
+          <div id="typingIndicator" class="typing-indicator"></div>
+        </div>
+
+        <div id="messagesContainer" class="messages-container"></div>
+
+        <div class="message-input-container">
+          <form id="messageForm">
+            <input
+              type="text"
+              id="messageInput"
+              placeholder="Tapez votre message..."
+              maxlength="1000"
+              autocomplete="off"
+            />
+            <button type="submit">Envoyer</button>
+          </form>
+          <div class="char-counter"><span id="charCount">0</span>/1000</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
